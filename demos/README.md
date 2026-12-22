@@ -5,9 +5,9 @@ Run any of these in a terminal with a big font (Ctrl + = a few times). They need
 | Script | What it shows | Where in the talk |
 |---|---|---|
 | `shor_by_hand.py` | The classical half of Shor: the rhythm of aˣ mod N, the period, HCF, factors. `--slow` paces it for the stage. | Slides 18–19 (alternative to the JS demo), or Q&A |
-| `quantum_shor_sim.py` | The quantum half, simulated exactly: superposition over all x, the QFT, an ASCII bar chart of the spikes, a random measurement, continued fractions, factors. | Slide 21 in the 40-minute version, or Q&A ("can we see the real thing?") |
+| `quantum_shor_sim.py` | The quantum half, simulated exactly: superposition over all x, the QFT, an ASCII bar chart of the spikes, a random measurement, continued fractions, factors. | Slide 21, or Q&A ("can we see the real thing?") |
 | `toy_rsa.py` | Builds a real RSA padlock from two small primes, locks "HELLO", then breaks it by factoring. `--growth` times trial division as N grows. | Appendix slide A1, or Q&A |
-| `make_challenge_number.py` | Generates a fresh 617-digit N and its two primes for the sealed-envelope trick. | Before the talk (see delivery guide) |
+| `make_challenge_number.py` | Generates a fresh 617-digit N and its two primes for the sealed-envelope trick. | Before the talk |
 
 Suggested live sequence for a Q&A "show us the code" moment (two minutes):
 
