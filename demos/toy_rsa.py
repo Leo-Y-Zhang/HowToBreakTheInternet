@@ -91,7 +91,7 @@ def growth():
 
 def random_prime(bits):
     while True:
-        c = random.getrandbits(bits) | (1 << (bits - 1)) | 1
+        c = random.getrandbits(bits) | (3 << (bits - 2)) | 1   # top two bits set: p x q always has 2 x bits
         if is_prime(c):
             return c
 
@@ -102,4 +102,5 @@ if __name__ == "__main__":
         nums = [int(a) for a in sys.argv[1:] if a.isdigit()]
         p, q = (nums + [61, 53])[:2]
         assert is_prime(p) and is_prime(q) and p != q, "give two different primes"
+        assert p * q > ord("O"), "primes too small: the letter O is the number 79, so N must be bigger"
         demo(p, q)

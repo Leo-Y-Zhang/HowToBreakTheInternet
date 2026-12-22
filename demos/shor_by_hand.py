@@ -72,10 +72,8 @@ def shor_classical(N, a):
 
 def main():
     N = int(args[0]) if args else 15
-    a = int(args[1]) if len(args) > 1 else None
-    tries = 0
-    while True:
-        tries += 1
+    a = int(args[1]) if len(args) > 1 else (None if args else 7)
+    for tries in range(1, 21):
         aa = a if a is not None else random.randrange(2, N - 1)
         print("=" * 60)
         result = shor_classical(N, aa)
@@ -87,6 +85,7 @@ def main():
         if a is not None:
             print("Retry with a different a (run again without specifying a).")
             return
+    print(f"No factors after {tries} attempts: {N} is almost certainly prime, or a power of a prime.")
 
 if __name__ == "__main__":
     main()

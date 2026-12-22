@@ -59,7 +59,7 @@ Here: HCF(48, 15) = 3 and HCF(50, 15) = 5. Done.
 4. Compute y = a^(r/2) mod N. If y ≡ −1 (mod N) (i.e. y = N − 1), go back to 1.
 5. The factors are HCF(y − 1, N) and HCF(y + 1, N).
 
-Shor proved that for a random a, steps 3 and 4 fail less than half the time, so a handful of tries is enough.
+Shor proved that for a random a, steps 3 and 4 fail less than half the time (as long as N is odd and not a power of a single prime), so a handful of tries is enough.
 
 ## 4. Worked example 2: N = 21, a = 2
 
@@ -107,7 +107,7 @@ Because aˣ mod N has period r, the x values that share the same second-register
 
 A comb with spacing r turns into a comb with spacing Q/r: the amplitudes for y near multiples of Q/r add up in phase (constructive interference); all others cancel. Measuring gives y ≈ kQ/r for some k. The fraction y/Q ≈ k/r, and the continued-fraction algorithm recovers r (it works because Q ≥ N² makes k/r the unique fraction with denominator < N that close to y/Q).
 
-The reason this beats a classical computer: the QFT on n qubits uses about n² gates (n ≈ 4100 for RSA-2048 with Q ≥ N²), whereas classically you'd need to look at a number of values of x comparable to r, which is around N.
+The reason this beats a classical computer: the QFT on n qubits uses about n² gates (n ≈ 4100 for RSA-2048 with Q ≥ N²), whereas every classical method known needs a number of steps that grows faster than any power of n.
 
 `demos/quantum_shor_sim.py` simulates exactly this, amplitude by amplitude, for N = 15 and N = 21.
 
@@ -117,4 +117,4 @@ The reason this beats a classical computer: the QFT on n qubits uses about n² g
 2. 4, 1: period 2. y = 4¹ = 4. HCF(3, 15) = 3, HCF(5, 15) = 5. Yes, it works: the only failure cases are an odd period or y = N − 1, and 4 ≠ 14.
 3. 3, 9, 27, 81 mod 35 = 11, 33, 99 mod 35 = 29, 87 mod 35 = 17, 51 mod 35 = 16, 48 mod 35 = 13, 39 mod 35 = 4, 12, 36 mod 35 = 1. Period 12. 3⁶ mod 35 = 29. HCF(28, 35) = 7, HCF(30, 35) = 5.
 4. There are only N possible remainders, so the sequence must repeat within N steps.
-5. Because the period can be as long as N itself (hundreds of digits), and the only classical way to find it is essentially to walk along the pattern one step at a time.
+5. Because the period can be as long as N itself (hundreds of digits), and no classical shortcut known comes close to being quick enough.

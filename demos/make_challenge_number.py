@@ -37,7 +37,7 @@ def is_probable_prime(n, rounds=40):
 
 def gen_prime(bits):
     while True:
-        c = secrets.randbits(bits) | (1 << (bits - 1)) | 1
+        c = secrets.randbits(bits) | (3 << (bits - 2)) | 1   # top two bits set: p x q always has 2 x bits
         if is_probable_prime(c):
             return c
 

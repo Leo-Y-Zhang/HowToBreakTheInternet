@@ -9,10 +9,25 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Run every demo
+      - name: Run every demo and check what it prints
+        shell: bash
         run: |
           cd demos
-          for f in toy_rsa.py shor_by_hand.py quantum_shor_sim.py make_challenge_number.py; do
-            echo "== $f"; timeout 120 python3 "$f" < /dev/null
-          done
+          check() {  # check 'text that must be printed' program arguments
+            want=$1; shift; echo "== $*"
+            timeout 120 python3 "$@" < /dev/null 2>&1 | tee out.txt
+            grep -qE -- "$want" out.txt || { echo "MISSING: $want"; exit 1; }
+          }
+          check "reads the message: +'HELLO'" toy_rsa.py
+          check "reads the message: +'HELLO'" toy_rsa.py 101 113
+          check 'roughly 10\^308' toy_rsa.py --growth
+          check 'a\^\(r/2\) mod N = 7\^2 mod 15 = 4' shor_by_hand.py
+          check '^  21 = 7 x 3$' shor_by_hand.py 21 2
+          check 'Factored 3977 = (41 x 97|97 x 41)' shor_by_hand.py 3977
+          check '^No factors after 20 attempts' shor_by_hand.py 13
+          # The simulation is exact: for 7 mod 15 only these four results can happen, a quarter each.
+          check 'y = (0|64|128|192)  \(probability 0\.250\)' quantum_shor_sim.py
+          check '15 = (3 x 5|5 x 3)$' quantum_shor_sim.py 15 7
+          check '21 = (3 x 7|7 x 3)$' quantum_shor_sim.py 21 2
+          for i in 1 2 3 4 5 6; do check '617 digits \(2048 bits\)' make_challenge_number.py; done
           test -s challenge_public.txt && test -s challenge_secret.txt
