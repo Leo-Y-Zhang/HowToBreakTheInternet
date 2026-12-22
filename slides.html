@@ -147,7 +147,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <h2>Multiplying is a one-way street</h2>
   <div class="two">
     <div class="card"><p class="label green">Forwards</p><p style="font-size:48px">41 × 97 → 3,977</p><p class="small muted">Seconds. One method. Works every time.</p></div>
-    <div class="card"><p class="label pink">Backwards</p><p style="font-size:48px">3,977 → ? × ?</p><p class="small muted">No quick method known. And it gets worse, fast.</p></div>
+    <div class="card"><p class="label pink">Backwards</p><p style="font-size:48px">3,977 → ? × ?</p><p class="small muted">No quick method. And it gets worse, fast.</p></div>
   </div>
   <p style="font-size:44px">Bigger number → more things to try. <span class="pink">Horrifyingly</span> more.</p>
 </section>
@@ -415,7 +415,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 <!-- 28 -->
 <section class="slide vcenter">
   <h2>The fix is already shipping</h2>
-  <p style="font-size:40px">New padlocks made from a <span class="cyan">different</span> hard problem (finding short routes in grids with hundreds of dimensions: “lattices”). Nobody has found a quantum trick for it.</p>
+  <p style="font-size:40px">New padlocks made from a <span class="cyan">different</span> hard problem (finding short routes in grids with hundreds of dimensions: “lattices”). Nobody knows a quantum trick for it.</p>
   <div class="badges" style="justify-content:flex-start">
     <span class="badge">NIST standards · Aug 2024</span><span class="badge">UK NCSC target: everyone switched by 2035</span>
     <span class="badge">Chrome · 2024</span><span class="badge">Cloudflare (over ¼ of the web)</span><span class="badge">iMessage</span><span class="badge">Signal</span><span class="badge">SSH</span>
@@ -492,7 +492,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
     <tr><th>Thing</th><th>Quantum verdict</th></tr>
     <tr><td>RSA, Diffie–Hellman, elliptic curves (TLS, Bitcoin, signatures)</td><td class="pink">Broken by Shor. Bitcoin needs <em>fewer</em> qubits than RSA-2048.</td></tr>
     <tr><td>AES, ChaCha (the actual message encryption)</td><td class="green">Fine. Grover halves the effective key length; AES-256 stays strong.</td></tr>
-    <tr><td>Password hashes</td><td class="green">Fine. Use a long password; that beats Grover too.</td></tr>
+    <tr><td>Password hashes</td><td class="green">Fine. Use a long password; that beats Grover.</td></tr>
     <tr><td>New lattice-based padlocks (ML-KEM, ML-DSA)</td><td class="green">No known quantum attack. It's a bet, like RSA was, but a well-tested one.</td></tr>
   </table>
 </section>
