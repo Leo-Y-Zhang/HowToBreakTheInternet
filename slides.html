@@ -219,7 +219,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 <section class="slide" data-demo="qubit">
   <h2>Qubits</h2>
   <div class="two" style="grid-template-columns:520px 1fr;align-items:center">
-    <svg viewBox="0 0 400 400" width="480" height="480" aria-label="qubit dial">
+    <svg viewBox="0 0 400 400" width="480" height="480" role="img" aria-label="qubit dial">
       <circle cx="200" cy="200" r="170" fill="none" stroke="var(--line)" stroke-width="6"/>
       <text x="200" y="20" text-anchor="middle" fill="var(--cyan)" font-size="30" font-weight="700">0</text>
       <text x="200" y="398" text-anchor="middle" fill="var(--pink)" font-size="30" font-weight="700">1</text>
@@ -245,7 +245,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 <!-- 13 -->
 <section class="slide" data-demo="waves">
   <h2>The secret ingredient: <span class="cyan">signs</span></h2>
-  <svg id="wsvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="wave interference">
+  <svg id="wsvg" viewBox="0 0 1400 420" width="1400" height="420" role="img" aria-label="wave interference">
     <text x="0" y="60" fill="var(--muted)" font-size="26">wave A</text>
     <text x="0" y="200" fill="var(--muted)" font-size="26">wave B</text>
     <text x="0" y="350" fill="var(--muted)" font-size="26">A + B</text>
@@ -312,7 +312,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <p id="ptext" style="font-size:44px"></p>
   <p id="pfact" class="fragment small"></p>
   <div class="controls">
-    a <input type="number" id="pa" value="7" min="2"> &nbsp; N <input type="number" id="pN" value="15" min="4">
+    a <input type="number" id="pa" aria-label="a" value="7" min="2"> &nbsp; N <input type="number" id="pN" aria-label="N" value="15" min="4">
     <button data-preset="7,15">7 mod 15</button><button data-preset="2,21">2 mod 21</button><button data-preset="3,35">3 mod 35</button><button data-preset="2,3977">2 mod 3977</button>
     <span class="hint">same colour = same remainder</span>
   </div>
@@ -340,7 +340,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 <section class="slide" data-demo="qft">
   <h2>Interference finds the rhythm</h2>
   <div class="strip" id="qstrip" style="gap:6px"></div>
-  <canvas id="qcanvas" width="1420" height="250"></canvas>
+  <canvas id="qcanvas" width="1420" height="250" role="img" aria-label="bar chart: the chance of each result after interference"></canvas>
   <div class="two" style="grid-template-columns:1fr 520px;gap:30px">
     <div class="readout" id="qread"></div>
     <div class="controls" style="align-self:start">
@@ -702,6 +702,7 @@ function prev(){const fs=slides[cur].querySelectorAll('.fragment.visible');if(fs
 
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea')){if(e.key==='Escape')e.target.blur();return;}
+  if(e.target.matches('button')&&(e.key==='Enter'||e.key===' '))return; // a button reached with Tab works from the keyboard
   const k=e.key;
   if(el('help').classList.contains('on')&&k!=='?'){el('help').classList.remove('on');return;}
   if(/^[0-9]$/.test(k)){typed+=k;return;}
@@ -720,6 +721,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.getElementById('stage').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(b&&e.detail)b.blur(); // after a mouse click, Space still means next
   if(e.target.closest('button,input,select,a,label'))return;
   (e.clientX>innerWidth/2?next:prev)();
 });
