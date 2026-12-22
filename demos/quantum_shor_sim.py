@@ -104,7 +104,7 @@ def shor(N, a=None, verbose=True):
             return g, N // g
         r = quantum_period_finding(aa, N, verbose)
         if pow(aa, r, N) != 1:
-            print(f"  {aa}^{r} mod {N} != 1, so {r} is not the period (a measurement near, not on, a spike). Retry.")
+            print(f"  {aa}^{r} mod {N} != 1, so {r} is not the period (the fraction cancelled down, or y was not on a spike). Retry.")
         elif r % 2:
             print(f"  Period {r} is odd. Retry.")
         else:
