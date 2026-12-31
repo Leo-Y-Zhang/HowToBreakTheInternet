@@ -303,8 +303,8 @@ class Estimates(unittest.TestCase):
     def test_the_gap_on_the_slide_is_the_one_in_its_table(self):
         number = lambda text: int(re.search(r"\d[\d,]*", text).group().replace(",", ""))
         have = number(re.search(r"Today: up to about <span[^>]*>([\d,]+)", self.slide).group(1))
-        first, last = (number(t) for t in re.search(r"from <span[^>]*>([\d,]+) times</span> in 2019 to <span[^>]*>about (\d+)",
-                                                    self.slide).groups())
+        first, last = (number(t) for t in re.search(r"the design of 2019 is <span[^>]*>([\d,]+) times</span> too large, "
+                                                    r"the newest <span[^>]*>about (\d+) times", self.slide).groups())
         self.assertEqual(first, number(self.table[0][2]) // have)
         self.assertLess(abs(last - number(self.table[-1][2]) / have), 5)
 

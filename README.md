@@ -68,8 +68,9 @@ on 31 December 2026. A preprint is a paper for which arXiv names no journal, so 
 | Oct 2026 | Pappalardo and others | 22,593 | 3.14 days | "Cat" qubits that never flip between 0 and 1, which means holding out for about 100 years. If they hold for an hour, about 45,000 are needed | [preprint](https://arxiv.org/abs/2610.37839) |
 
 So the newest figure is not simply "the" figure: each row trades qubits against time and against a part that nobody has
-built. More preprints of 2026 lie between these rows: [381,000 qubits for 9.2 days](https://arxiv.org/abs/2604.06319),
-[about 120,000 for a month](https://arxiv.org/abs/2609.21249) with wiring fixed on the chip, and
+built. More papers of 2026 lie between these rows: [381,000 qubits for 9.2 days](https://arxiv.org/abs/2604.06319)
+(New Journal of Physics 28, 114501), and as preprints
+[about 120,000 for a month](https://arxiv.org/abs/2609.21249) with wiring fixed on the chip and
 [under a million for 2.7 days](https://arxiv.org/abs/2611.08907). The six designs above need about 1,400 error-corrected
 qubits or more; a [preprint of December 2026](https://arxiv.org/abs/2612.28634) gets to about 1,200 with more steps.
 
