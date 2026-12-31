@@ -5,7 +5,7 @@
 Standard library only. The tests of the slides also need Node; without it they are skipped,
 except on GitHub, where a missing Node is a failure.
 """
-import cmath, contextlib, io, json, os, random, shutil, subprocess, sys, tempfile, unittest
+import cmath, contextlib, html, io, json, os, random, re, shutil, subprocess, sys, tempfile, unittest
 from fractions import Fraction
 from math import gcd
 from pathlib import Path
@@ -190,21 +190,123 @@ class Slides(unittest.TestCase):
                 self.assertEqual(found[y], want, (N, k))
                 self.assertEqual(quantum_shor_sim.period_from_fraction(y, Q, N).denominator, want, (N, k))
 
+    def true_sums(self, screen, a, N):
+        """Work out again every sum that a slide prints. Returns how many there were of each kind."""
+        text = re.sub(r"<[^>]*>", "", re.sub(r"<sup>(\d+)</sup>", r"^\1", html.unescape(screen)))
+        hcfs = [tuple(map(int, m)) for m in re.findall(r"HCF\((\d+), (\d+)\) = (\d+)", text)]
+        powers = [tuple(int(x or 0) for x in m) for m in re.findall(r"(\d+)\^(\d+)(?: mod (\d+))? = (\d+)", text)]
+        products = [tuple(map(int, m)) for m in re.findall(r"(\d+) = (\d+) × (\d+)", text)]
+        for x, n, printed in hcfs:
+            self.assertEqual((n, printed), (N, gcd(x, N)), text)
+        for base, exponent, modulus, printed in powers:
+            self.assertEqual((base, printed), (a, pow(a, exponent, modulus) if modulus else a ** exponent), text)
+            self.assertIn(modulus, (0, N), text)
+        for n, p, q in products:
+            self.assertEqual((n, p * q), (N, N), text)
+            self.assertTrue(1 < p < N, text)
+            # the two numbers either side of the power, and the HCF that each of them gives
+            (_, half, _, power), = [m for m in powers if m[1] * 2 == order(a, N)]
+            self.assertEqual([x for x, _, _ in hcfs], [power - 1, power + 1], text)
+            self.assertEqual(p, gcd(pow(a, half, N) - 1, N), text)
+            self.assertIn(f"Period {half * 2} → halve it → {half}. ", text)
+            self.assertIn(f" → {power - 1} and {power + 1} → ", text)
+        self.assertNotRegex(text, r"NaN|undefined|Infinity|null")
+        return len(hcfs), len(powers), len(products)
+
     def test_slide_18_and_shor_by_hand_find_the_same_factors(self):
-        for a, N, r, found in self.js["factors"]:
+        """Both factors, and each number in the line that the audience reads."""
+        for a, N, r, found, line in self.js["factors"]:
             if r is None:
                 self.assertGreater(gcd(a, N), 1)
+                self.assertIn(f"HCF = {gcd(a, N)}.", line)
                 continue
             self.assertEqual(r, order(a, N))
             result, _ = quiet(shor_by_hand.shor_classical, N, a)
             self.assertEqual(found is None, result is None, (a, N))
+            sums = self.true_sums(line, a, N)
             if result:
+                half = pow(a, r // 2, N)
+                self.assertEqual(found, [gcd(half - 1, N), gcd(half + 1, N)], (a, N))
                 self.assertEqual(sorted((found[0], N // found[0])), sorted(result), (a, N))
+                self.assertEqual(sums, (2, 1, 1), line)
+
+    def test_every_sum_on_the_screen_of_slide_18_is_true(self):
+        for seen in self.js["slide18"]:
+            if seen["N"] == "N":
+                continue  # too long to walk: the next test
+            a, N, text = int(seen["a"]), int(seen["N"]), seen["text"]
+            self.assertTrue(2 <= a < N and N >= 4, seen["called"])
+            tiles = re.findall(r"<small>(\d+)<sup>(\d+)</sup></small>(\d+)<", seen["tiles"])
+            self.assertGreaterEqual(len(tiles), 3)
+            self.assertEqual([(int(b), int(k), int(v)) for b, k, v in tiles],
+                             [(a, k, pow(a, k, N)) for k in range(1, len(tiles) + 1)], seen["called"])
+            if gcd(a, N) > 1:
+                self.assertEqual(self.true_sums(text, a, N), (1, 0, 0), text)
+            else:
+                self.assertIn(f"<b>Period = {order(a, N)}</b>", text)
+                sums, split = self.true_sums(seen["factors"], a, N), quiet(shor_by_hand.shor_classical, N, a)[0]
+                self.assertEqual(sums == (2, 1, 1), bool(split), (a, N, seen["factors"]))
+
+    def test_every_sum_on_the_screen_of_slide_21_is_true(self):
+        """Every result with a real chance, for every button, from the measurement down to the factors."""
+        splits = 0
+        for seen in self.js["slide21"]:
+            a, N, Q, y, text = (seen[k] for k in ("a", "N", "Q", "y", "text"))
+            self.assertIn(f"y = {y}</span> out of Q = {Q}<", text)
+            if y == 0:
+                self.assertIn("tells us nothing", text)
+                continue
+            top, k, r = map(int, re.search(rf"y / Q = (\d+) / {Q} ≈ (\d+) / (\d+) ", text).groups())
+            self.assertEqual((top, r), (y, quantum_shor_sim.period_from_fraction(y, Q, N).denominator), text)
+            self.assertLess(abs(y / Q - k / r), 1 / (2 * r), text)
+            splits += self.true_sums(text, a, N)[2]
+            self.assertEqual("× " in text, r == order(a, N) or f"period <span class=\"cyan\">{order(a, N)}<" in text, text)
+        self.assertGreater(splits, 20)
 
     def test_no_number_that_slide_18_accepts_can_freeze_the_deck(self):
+        """The page's own script gets the number, as if a listener had called it out. Two seconds are the limit."""
         self.assertLessEqual(self.js["limit"], 1000000)
         self.assertEqual(self.js["slowest"], order(5, 999983))
         self.assertLess(self.js["milliseconds"], 2000)
+        for seen in self.js["slide18"]:
+            called = seen["called"][1]
+            self.assertTrue(seen["alive"], f"N = {called[:20]} froze the deck")
+            stopped = called.isdigit() and int(called) > self.js["limit"]
+            self.assertEqual("Too long to walk" in seen["text"], stopped, called[:20])
+
+
+def rows(text, row, cell):
+    """The cells of a table, as a reader sees them."""
+    return [[re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>|\[|\]\([^)]*\)", "", c))).strip()
+             for c in re.findall(cell, r, re.S)] for r in re.findall(row, text, re.S)]
+
+
+class Estimates(unittest.TestCase):
+    """How large a machine is needed: the one part of the talk that ages. No Node needed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        deck = (ROOT / "slides.html").read_text(encoding="utf-8")
+        cls.slide = re.search(r"<!-- 25 -->(.*?)</section>", deck, re.S).group(1)
+        cls.table = [r for r in rows(cls.slide, r"<tr>(.*?)</tr>", r"<td[^>]*>(.*?)</td>") if r]  # the heading has no td
+
+    def test_the_slide_and_the_readme_give_the_same_estimates(self):
+        lines = [line for line in self.readme.splitlines() if re.match(r"\| (\w{3} )?20\d\d \|", line)]
+        written = rows("\n".join(lines), r"[^\n]+", r"(?<=\| )[^|]+(?= \|)")
+        self.assertGreaterEqual(len(self.table), 6)
+        self.assertEqual([r[:4] for r in self.table], [r[:4] for r in written])
+        for line in lines:
+            self.assertRegex(line, r"\]\(https://arxiv\.org/abs/\d{4}\.\d{5}\)", "no source")
+            self.assertRegex(line, "preprint|Quantum|Physical Review Letters", "not said whether a journal has checked it")
+
+    def test_the_gap_on_the_slide_is_the_one_in_its_table(self):
+        number = lambda text: int(re.search(r"\d[\d,]*", text).group().replace(",", ""))
+        have = number(re.search(r"Today: up to about <span[^>]*>([\d,]+)", self.slide).group(1))
+        first, last = (number(t) for t in re.search(r"from <span[^>]*>([\d,]+) times</span> in 2019 to <span[^>]*>about (\d+)",
+                                                    self.slide).groups())
+        self.assertEqual(first, number(self.table[0][2]) // have)
+        self.assertLess(abs(last - number(self.table[-1][2]) / have), 5)
 
 
 if __name__ == "__main__":

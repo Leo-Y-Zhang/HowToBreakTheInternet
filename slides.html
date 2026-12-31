@@ -69,6 +69,7 @@ input[type=number]{font:inherit;font-size:26px;width:120px;padding:6px 10px;bord
 table.t{border-collapse:collapse;width:100%;font-size:34px}
 table.t td,table.t th{padding:16px 20px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
 table.t th{color:var(--cyan);font-size:30px;text-transform:uppercase;letter-spacing:2px}
+table.est{font-size:27px} table.est td,table.est th{padding:9px 14px} table.est td:nth-child(-n+4),table.est th{white-space:nowrap} table.est th{font-size:22px} table.est td:nth-child(3){color:var(--pink);font-weight:700}
 .switches{display:flex;gap:14px;justify-content:center}
 .sw{width:74px;height:120px;border-radius:14px;background:var(--tile);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:34px;text-align:center;font-weight:700}
 .sw.on{justify-content:flex-start;color:var(--cyan);border-color:var(--cyan)}
@@ -284,10 +285,10 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
       <li>The waves are <span class="pink">fragile</span>: heat, light, a passing lorry scrambles them</li>
       <li>So: colder than outer space, in a vacuum, shielded</li>
       <li>…and the qubits <em>still</em> make mistakes constantly</li>
-      <li>Fix: gang up <span class="amber">~1,000 noisy physical qubits</span> → 1 reliable “logical” qubit</li>
+      <li>Fix: combine <span class="amber">up to ~1,000 noisy physical qubits</span> → 1 reliable “logical” qubit</li>
     </ul>
   </div>
-  <p class="small muted">Remember that thousand. It matters later.</p>
+  <p class="small muted">Remember that thousand. The newest designs are all about making it smaller.</p>
 </section>
 
 <!-- 16 -->
@@ -361,7 +362,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   </div>
   <p class="small muted" style="text-align:center">Unlucky (odd period, or trivial factors)? Pick another <b>a</b>. Works more than half the time.</p>
   <p style="font-size:44px;text-align:center;margin-top:10px">The quantum computer does <span class="cyan">one job</span>. Everything else is GCSE maths.</p>
-  <p style="font-size:40px;text-align:center" class="fragment">617 digits, on a working machine: <span class="pink">hours to weeks</span>, depending on its size.</p>
+  <p style="font-size:40px;text-align:center" class="fragment">617 digits, on a working machine: <span class="pink">hours to months</span>, depending on its size.</p>
 </section>
 
 <!-- 23 -->
@@ -380,15 +381,19 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 </section>
 
 <!-- 25 -->
-<section class="slide vcenter">
+<section class="slide vcenter" style="gap:20px">
   <h2>What it would take</h2>
-  <table class="t">
-    <tr><th>Need</th><th>Have</th></tr>
-    <tr><td><span class="pink">~1,000,000</span> physical qubits, error-corrected, running for less than a week<br><span class="tiny">Gidney (Google), 2025. It was 20,000,000 in 2019: cleverer maths, no new hardware.<br>2026: a design on paper says under 100,000 for a month, with a newer error-correcting code (Webster and others).</span></td>
-        <td><span class="cyan">~100 to 1,000</span> noisy physical qubits per machine<br><span class="tiny">and a few dozen error-corrected “logical” qubits in the best demonstrations</span></td></tr>
-    <tr><td>About 1,400 reliable logical qubits</td><td>Tens, briefly</td></tr>
+  <table class="t est">
+    <tr><th>Estimate</th><th>By</th><th>Physical qubits</th><th>Time</th><th>What it takes for granted</th></tr>
+    <tr><td>2019</td><td>Gidney, Ekerå</td><td>20,000,000</td><td>8 hours</td><td>a flat chip, qubits wired only to neighbours</td></tr>
+    <tr><td>2021</td><td>Gouzien, Sangouard</td><td>13,436</td><td>177 days</td><td>a quantum memory with 28 million places</td></tr>
+    <tr><td>2025</td><td>Gidney</td><td>under 1,000,000</td><td>under a week</td><td>the chip of 2019, with cleverer maths</td></tr>
+    <tr><td>Feb 2026</td><td>Webster and others</td><td>under 100,000</td><td>a month</td><td>wires between qubits that are not neighbours</td></tr>
+    <tr><td>Mar 2026</td><td>Cain and others</td><td>102,000</td><td>97 days</td><td>moving atoms; 11,033 of them need over a century</td></tr>
+    <tr><td>Oct 2026</td><td>Pappalardo and others</td><td>22,593</td><td>3.14 days</td><td>“cat” qubits that do not flip for 100 years</td></tr>
   </table>
-  <p style="font-size:44px">The gap: <span class="pink">a hundred to a thousand times</span> in size, and reliability. Nobody serious says next year.</p>
+  <p class="small">Today: up to about <span class="cyan">1,000</span> noisy qubits in one machine, and a few dozen error-corrected “logical” ones at best. Every design above needs about 1,400 logical ones or more.</p>
+  <p style="font-size:38px">The gap in size, on paper: from <span class="pink">20,000 times</span> in 2019 to <span class="pink">about 20</span> now. But each small design leans on a part that nobody has built. Nobody serious says next year.</p>
 </section>
 
 <!-- 26 -->
@@ -490,7 +495,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <p class="label">Appendix · what else breaks?</p>
   <table class="t">
     <tr><th>Thing</th><th>Quantum verdict</th></tr>
-    <tr><td>RSA, Diffie–Hellman, elliptic curves (TLS, Bitcoin, signatures)</td><td class="pink">Broken by Shor. Bitcoin needs <em>fewer</em> qubits than RSA-2048.</td></tr>
+    <tr><td>RSA, Diffie–Hellman, elliptic curves (TLS, Bitcoin, signatures)</td><td class="pink">Broken by Shor. Bitcoin is <em>less</em> work than RSA-2048.</td></tr>
     <tr><td>AES, ChaCha (the actual message encryption)</td><td class="green">Fine. Grover halves the effective key length; AES-256 stays strong.</td></tr>
     <tr><td>Password hashes</td><td class="green">Fine. Use a long password; that beats Grover.</td></tr>
     <tr><td>New lattice-based padlocks (ML-KEM, ML-DSA)</td><td class="green">No known quantum attack. It's a bet, like RSA was, but a well-tested one.</td></tr>
