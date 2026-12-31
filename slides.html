@@ -69,6 +69,7 @@ input[type=number]{font:inherit;font-size:26px;width:120px;padding:6px 10px;bord
 table.t{border-collapse:collapse;width:100%;font-size:34px}
 table.t td,table.t th{padding:16px 20px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
 table.t th{color:var(--cyan);font-size:30px;text-transform:uppercase;letter-spacing:2px}
+table.est{font-size:27px} table.est td,table.est th{padding:9px 14px} table.est td:nth-child(-n+4),table.est th{white-space:nowrap} table.est th{font-size:22px} table.est td:nth-child(3){color:var(--pink);font-weight:700}
 .switches{display:flex;gap:14px;justify-content:center}
 .sw{width:74px;height:120px;border-radius:14px;background:var(--tile);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:34px;text-align:center;font-weight:700}
 .sw.on{justify-content:flex-start;color:var(--cyan);border-color:var(--cyan)}
@@ -284,10 +285,10 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
       <li>The waves are <span class="pink">fragile</span>: heat, light, a passing lorry scrambles them</li>
       <li>So: colder than outer space, in a vacuum, shielded</li>
       <li>…and the qubits <em>still</em> make mistakes constantly</li>
-      <li>Fix: gang up <span class="amber">~1,000 noisy physical qubits</span> → 1 reliable “logical” qubit</li>
+      <li>Fix: combine <span class="amber">up to ~1,000 noisy physical qubits</span> → 1 reliable “logical” qubit</li>
     </ul>
   </div>
-  <p class="small muted">Remember that thousand. It matters later.</p>
+  <p class="small muted">Remember that thousand. The newest designs are all about making it smaller.</p>
 </section>
 
 <!-- 16 -->
@@ -312,7 +313,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <p id="ptext" style="font-size:44px"></p>
   <p id="pfact" class="fragment small"></p>
   <div class="controls">
-    a <input type="number" id="pa" aria-label="a" value="7" min="2"> &nbsp; N <input type="number" id="pN" aria-label="N" value="15" min="4">
+    a <input type="number" id="pa" aria-label="a" value="7" min="2"> &nbsp; N <input type="number" id="pN" aria-label="N" value="15" min="4" max="1000000">
     <button data-preset="7,15">7 mod 15</button><button data-preset="2,21">2 mod 21</button><button data-preset="3,35">3 mod 35</button><button data-preset="2,3977">2 mod 3977</button>
     <span class="hint">same colour = same remainder</span>
   </div>
@@ -361,7 +362,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   </div>
   <p class="small muted" style="text-align:center">Unlucky (odd period, or trivial factors)? Pick another <b>a</b>. Works more than half the time.</p>
   <p style="font-size:44px;text-align:center;margin-top:10px">The quantum computer does <span class="cyan">one job</span>. Everything else is GCSE maths.</p>
-  <p style="font-size:40px;text-align:center" class="fragment">617 digits, on a working machine: <span class="pink">hours to days</span>.</p>
+  <p style="font-size:40px;text-align:center" class="fragment">617 digits, on a working machine: <span class="pink">hours to months</span>, depending on its size.</p>
 </section>
 
 <!-- 23 -->
@@ -380,15 +381,19 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
 </section>
 
 <!-- 25 -->
-<section class="slide vcenter">
+<section class="slide vcenter" style="gap:20px">
   <h2>What it would take</h2>
-  <table class="t">
-    <tr><th>Need</th><th>Have</th></tr>
-    <tr><td><span class="pink">~1,000,000</span> physical qubits, error-corrected, running for about a week<br><span class="tiny">Gidney (Google), 2025. It was 20,000,000 in 2019: cleverer maths, no new hardware.</span></td>
-        <td><span class="cyan">~100 to 1,000</span> noisy physical qubits per machine<br><span class="tiny">and a few dozen error-corrected “logical” qubits in the best demonstrations</span></td></tr>
-    <tr><td>About 1,400 reliable logical qubits</td><td>Tens, briefly</td></tr>
+  <table class="t est">
+    <tr><th>Estimate</th><th>By</th><th>Physical qubits</th><th>Time</th><th>What it takes for granted</th></tr>
+    <tr><td>2019</td><td>Gidney, Ekerå</td><td>20,000,000</td><td>8 hours</td><td>a flat chip, qubits wired only to neighbours</td></tr>
+    <tr><td>2021</td><td>Gouzien, Sangouard</td><td>13,436</td><td>177 days</td><td>a quantum memory with 28 million places</td></tr>
+    <tr><td>2025</td><td>Gidney</td><td>under 1,000,000</td><td>under a week</td><td>the chip of 2019, with cleverer maths</td></tr>
+    <tr><td>Feb 2026</td><td>Webster and others</td><td>under 100,000</td><td>a month</td><td>wires between qubits that are not neighbours</td></tr>
+    <tr><td>Mar 2026</td><td>Cain and others</td><td>102,000</td><td>97 days</td><td>moving atoms; 11,033 of them need over a century</td></tr>
+    <tr><td>Oct 2026</td><td>Pappalardo and others</td><td>22,593</td><td>3.14 days</td><td>“cat” qubits that do not flip for 100 years</td></tr>
   </table>
-  <p style="font-size:44px">The gap: about <span class="pink">a thousand times</span> in size, and reliability. Nobody serious says next year.</p>
+  <p class="small">Today: up to about <span class="cyan">1,000</span> noisy qubits in one machine, and a few dozen error-corrected “logical” ones at best. Every design above needs about 1,400 logical ones or more.</p>
+  <p style="font-size:38px">Against the machines of today, the design of 2019 is <span class="pink">20,000 times</span> too large, the newest <span class="pink">about 20 times</span>. But each small design leans on a part that nobody has built. Nobody serious says next year.</p>
 </section>
 
 <!-- 26 -->
@@ -428,7 +433,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <h2>So will the internet break?</h2>
   <p style="font-size:60px;font-weight:700">Only if we lose the race.</p>
   <div class="two">
-    <div class="card"><p class="label pink">Side one</p><p>Build a million-qubit machine that runs Shor's algorithm.</p></div>
+    <div class="card"><p class="label pink">Side one</p><p>Build a machine big enough to run Shor's algorithm on 617 digits.</p></div>
     <div class="card"><p class="label cyan">Side two</p><p>Swap every padlock on Earth for a quantum-proof one first.</p></div>
   </div>
   <p class="small muted">One of the biggest engineering jobs ever attempted. Happening underneath you, right now.</p>
@@ -474,7 +479,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
       <p class="pink">Factor 3233 → recompute d → read everything.</p>
     </div>
   </div>
-  <p class="small muted">Real keys use 300-digit primes. Same maths, just bigger. <code>demos/toy_rsa.py</code> runs this.</p>
+  <p class="small muted">Real keys use 300-digit primes. Same maths, just bigger. <code>demos/toy_rsa.py</code> runs this.<br>The program locks HELLO letter by letter, so both L's look alike. Real RSA never locks letters one by one: it locks one long random key.</p>
 </section>
 
 <section class="slide appendix vcenter">
@@ -490,7 +495,7 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   <p class="label">Appendix · what else breaks?</p>
   <table class="t">
     <tr><th>Thing</th><th>Quantum verdict</th></tr>
-    <tr><td>RSA, Diffie–Hellman, elliptic curves (TLS, Bitcoin, signatures)</td><td class="pink">Broken by Shor. Bitcoin needs <em>fewer</em> qubits than RSA-2048.</td></tr>
+    <tr><td>RSA, Diffie–Hellman, elliptic curves (TLS, Bitcoin, signatures)</td><td class="pink">Broken by Shor. Bitcoin is <em>less</em> work than RSA-2048.</td></tr>
     <tr><td>AES, ChaCha (the actual message encryption)</td><td class="green">Fine. Grover halves the effective key length; AES-256 stays strong.</td></tr>
     <tr><td>Password hashes</td><td class="green">Fine. Use a long password; that beats Grover.</td></tr>
     <tr><td>New lattice-based padlocks (ML-KEM, ML-DSA)</td><td class="green">No known quantum attack. It's a bet, like RSA was, but a well-tested one.</td></tr>
@@ -536,9 +541,47 @@ body.print #progress,body.print #num,body.print #notes,body.print #help,body.pri
   Click the right half of the screen for next, left half for back.
 </div>
 
+<!-- The sums. Nothing in this block touches the screen, so tests/ runs it as it stands
+     and compares it with the Python programs in demos/. -->
+<script id="sums">
+const SUMS=(function(){
+'use strict';
+const MAX_N=1000000; // the rhythm is walked step by step: a million steps are over at once, ten digits froze the deck
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+const modpow=(b,e,m)=>{let r=1n,B=BigInt(b)%BigInt(m),E=BigInt(e),M=BigInt(m);while(E>0n){if(E&1n)r=r*B%M;B=B*B%M;E>>=1n;}return Number(r);};
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+/* the smallest r with a^r = 1 (mod N); a and N must share no factor */
+const period=(a,N)=>{let x=a%N,r=1;while(x!==1){x=x*a%N;r++;if(r>N)return null;}return r;};
+/* what the period r gives, and in ok whether it splits N; r is null when a and N share a factor */
+function factorsFromPeriod(a,N,r){
+  if(r===null) return {ok:false,msg:`${a} and ${N} share a factor: HCF = ${gcd(a,N)}. Lucky, no rhythm needed.`};
+  if(isPrime(N)) return {ok:false,msg:`${N} is itself a prime: there is nothing to find, whatever a we pick.`};
+  if(r%2) return {ok:false,msg:`Period ${r} is odd: can't halve it. Unlucky, pick another a.`};
+  const y=modpow(a,r/2,N);
+  if(y===N-1) return {ok:false,msg:`${a}<sup>${r/2}</sup> mod ${N} = ${y} = N − 1: the unlucky case. Pick another a.`};
+  const p=gcd(y-1,N), q=gcd(y+1,N);
+  const useRaw=r/2*Math.log10(a)<8, Y=useRaw?Math.round(a**(r/2)):y; // show the power itself while it is short
+  const pw=`${a}<sup>${r/2}</sup>${useRaw?'':' mod '+N} = ${Y}`;
+  if(p===1||p===N) return {ok:false,msg:`${pw} → HCF(${Y-1}, ${N}) = ${p}, HCF(${Y+1}, ${N}) = ${q}. Trivial. Pick another a.`};
+  return {ok:true,y,p,q,msg:`Period ${r} → halve it → ${r/2}. ${pw} → ${Y-1} and ${Y+1} → HCF(${Y-1}, ${N}) = ${p}, HCF(${Y+1}, ${N}) = ${q} → ${N} = ${p} × ${N/p}`};
+}
+/* the chance of each result y after the Fourier transform: a geometric series for each second-register value */
+function outcomes(a,N){
+  const r=period(a,N), Q=1<<2*N.toString(2).length, probs=new Float64Array(Q);
+  for(let x0=0;x0<r;x0++){const M=Math.floor((Q-1-x0)/r)+1;
+    for(let y=0;y<Q;y++){const th=Math.PI*r*y/Q;const s=Math.sin(th);const v=Math.abs(s)<1e-9?M*M:(Math.sin(M*th)/s)**2;probs[y]+=v/(Q*Q);}}
+  return {Q,r,probs};
+}
+/* continued fractions: the last convergent of y/Q with a denominator below N */
+function periodFromFraction(y,Q,N){let num=y,den=Q,h1=1,h2=0,k1=0,k2=1,best=1;while(den){const q=Math.floor(num/den);const h=q*h1+h2,k=q*k1+k2;if(k>=N)break;best=k;h2=h1;h1=h;k2=k1;k1=k;[num,den]=[den,num-q*den];}return best;}
+return {MAX_N,gcd,modpow,isPrime,period,factorsFromPeriod,outcomes,periodFromFraction};
+})();
+</script>
+
 <script>
 (function(){
 'use strict';
+const {MAX_N,gcd,modpow,period,factorsFromPeriod,outcomes,periodFromFraction}=SUMS;
 const W=1600,H=900;
 const deck=document.getElementById('deck');
 const slides=[...document.querySelectorAll('.slide')];
@@ -547,22 +590,8 @@ const PRINT=/[?#&]print/.test(location.href);
 let cur=0, startTime=null, typed='';
 
 /* ---------- helpers ---------- */
-const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
-const modpow=(b,e,m)=>{let r=1n,B=BigInt(b)%BigInt(m),E=BigInt(e),M=BigInt(m);while(E>0n){if(E&1n)r=r*B%M;B=B*B%M;E>>=1n;}return Number(r);};
-const period=(a,N)=>{let x=a%N,r=1;while(x!==1){x=x*a%N;r++;if(r>N)return null;}return r;};
 const hue=(v,N)=>`hsl(${Math.round(360*v/N)} 48% 40%)`;
 const el=id=>document.getElementById(id);
-function factorsFromPeriod(a,N,r){
-  if(r===null) return {ok:false,msg:`${a} and ${N} share a factor: HCF = ${gcd(a,N)}. Lucky, no rhythm needed.`};
-  if(r%2) return {ok:false,msg:`Period ${r} is odd: can't halve it. Unlucky, pick another a.`};
-  const y=modpow(a,r/2,N);
-  if(y===N-1) return {ok:false,msg:`${a}^${r/2} mod ${N} = ${y} = N − 1: the unlucky case. Pick another a.`};
-  const p=gcd(y-1,N), q=gcd(y+1,N);
-  const raw=BigInt(a)**BigInt(r/2); const useRaw=raw<100000000n; const Y=useRaw?raw:BigInt(y);
-  const pw=`${a}<sup>${r/2}</sup>${useRaw?'':' mod '+N} = ${Y}`;
-  if(p===1||p===N) return {ok:false,msg:`${pw} → HCF(${Y-1n}, ${N}) = ${p}, HCF(${Y+1n}, ${N}) = ${q}. Trivial. Pick another a.`};
-  return {ok:true,y,p,q,msg:`Period ${r} → halve it → ${r/2}. ${pw} → ${Y-1n} and ${Y+1n} → HCF(${Y-1n}, ${N}) = ${p}, HCF(${Y+1n}, ${N}) = ${q} → ${N} = ${p} × ${N/p}`};
-}
 
 /* ---------- demos ---------- */
 const demos={};
@@ -616,6 +645,8 @@ demos.powers=function(slide){
   const ia=el('pa'),iN=el('pN'),strip=el('pstrip'),text=el('ptext'),fact=el('pfact');
   function draw(){
     let a=parseInt(ia.value,10)||7, N=parseInt(iN.value,10)||15; if(N<4)N=15; if(a<2||a>=N)a=Math.max(2,Math.min(a,N-1));
+    if(N>MAX_N){el('pwa').textContent='a';el('pwN').textContent='N';strip.innerHTML='';fact.textContent='';
+      text.textContent=`Too long to walk: this slide stops at N = ${MAX_N.toLocaleString('en-GB')}. A 617-digit N is out of reach, and that is the point.`;return;}
     el('pwa').textContent=a; el('pwN').textContent=N;
     const g=gcd(a,N); const r=g===1?period(a,N):null;
     const show=Math.min(24, r?Math.max(r*2,r+2):24);
@@ -637,9 +668,7 @@ demos.qft=function(slide){
   const strip=el('qstrip'),cv=el('qcanvas'),ctx=cv.getContext('2d'),read=el('qread');
   let a=7,N=15,Q,r,probs,measured=null;
   function compute(){
-    r=period(a,N); const n=2*N.toString(2).length; Q=1<<n; probs=new Float64Array(Q);
-    for(let x0=0;x0<r;x0++){const M=Math.floor((Q-1-x0)/r)+1;
-      for(let y=0;y<Q;y++){const th=Math.PI*r*y/Q;const s=Math.sin(th);const v=Math.abs(s)<1e-9?M*M:(Math.sin(M*th)/s)**2;probs[y]+=v/(Q*Q);}}
+    ({Q,r,probs}=outcomes(a,N));
   }
   function draw(){
     let h='';for(let x=0,v=1;x<20;x++){h+=`<div class="tile" style="width:46px;height:46px;font-size:22px;border-radius:8px;background:${hue(v,N)}">${v}</div>`;v=v*a%N;}
@@ -655,14 +684,13 @@ demos.qft=function(slide){
       const hh=(base-top-10)*m/pk; const x=pad+c*w/cols; ctx.fillRect(x,base-hh,Math.max(1,w/cols-0.5),hh);}
     if(measured!==null){const x=pad+measured/Q*w;ctx.fillStyle=cs.getPropertyValue('--amber');ctx.beginPath();ctx.moveTo(x,base+4);ctx.lineTo(x-10,base+22);ctx.lineTo(x+10,base+22);ctx.fill();}
   }
-  function cf(y,Q){let num=y,den=Q,h1=1,h2=0,k1=0,k2=1,best=1;while(den){const q=Math.floor(num/den);const h=q*h1+h2,k=q*k1+k2;if(k>N)break;best=k;h2=h1;h1=h;k2=k1;k1=k;[num,den]=[den,num-q*den];}return best;}
   function measure(){
     let u=Math.random(),y=0;for(y=0;y<Q-1;y++){u-=probs[y];if(u<=0)break;}
     measured=y;draw();
     const lines=[`Measured <span class="amber">y = ${y}</span> out of Q = ${Q}`];
     if(y===0){lines.push(`y = 0 tells us nothing. <span class="amber">Unlucky. Run it again.</span>`);}
     else{
-      let rr=cf(y,Q); const k=Math.round(y*rr/Q);
+      let rr=periodFromFraction(y,Q,N); const k=Math.round(y*rr/Q);
       lines.push(`y / Q = ${y} / ${Q} ≈ ${k} / ${rr} &nbsp;→&nbsp; try period <span class="cyan">${rr}</span>${modpow(a,rr,N)!==1?' (or a multiple of it)':''}`);
       if(modpow(a,rr,N)!==1){let m=rr;while(m<=N&&modpow(a,m,N)!==1)m+=rr;if(m<=N){lines.push(`${a}<sup>${rr}</sup> mod ${N} ≠ 1, but ${a}<sup>${m}</sup> mod ${N} = 1: period <span class="cyan">${m}</span>`);rr=m;}}
       if(modpow(a,rr,N)===1){const f=factorsFromPeriod(a,N,rr);lines.push(f.ok?`<span class="pink">${f.msg}</span>`:`<span class="amber">${f.msg}</span>`);}

@@ -11,11 +11,11 @@ factors using only remainders, powers and HCF. Run it live in a terminal:
 
 No dependencies. Python 3.8+.
 """
-import sys, time, random
+import argparse, time, random
 from math import gcd
 
-SLOW = "--slow" in sys.argv
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
+SLOW = False
+BIGGEST = 10_000_000   # the walk below can take almost N steps; this is a second or two
 
 def pause(t=0.8):
     if SLOW:
@@ -28,14 +28,12 @@ def say(msg=""):
 def find_period(a, N, show=True):
     """Walk along a^x mod N until it comes back to 1. Returns the period r."""
     x, value = 1, a % N
-    row = [1]
     while value != 1:
-        row.append(value)
+        if show and x < 40:
+            print(f"  {a}^{x:<3} mod {N} = {value}")
+            pause(0.15)
         value = (value * a) % N
         x += 1
-        if show and x <= 40:
-            print(f"  {a}^{x-1:<3} mod {N} = {row[-1]}")
-            pause(0.15)
     if show and x > 40:
         print(f"  ... ({x - 40} more steps) ...")
     if show:
@@ -70,9 +68,29 @@ def shor_classical(N, a):
     say("  Trivial factors. Pick another a.")
     return None
 
+def whole_number(text):
+    # A length limit first: Python takes long over, or refuses, numbers of thousands of digits.
+    if not (text.isascii() and text.isdigit() and len(text) <= 1000):
+        raise argparse.ArgumentTypeError("a whole number is needed, such as 15")
+    return int(text)
+
 def main():
-    N = int(args[0]) if args else 15
-    a = int(args[1]) if len(args) > 1 else (None if args else 7)
+    global SLOW
+    parser = argparse.ArgumentParser(description="Shor's algorithm, the classical half, step by step.")
+    parser.add_argument("N", nargs="?", type=whole_number, help="the number to factor (default 15)")
+    parser.add_argument("a", nargs="?", type=whole_number, help="the number whose powers are taken (default: random)")
+    parser.add_argument("--slow", action="store_true", help="pause between steps")
+    given = parser.parse_args()
+    SLOW = given.slow
+    N = 15 if given.N is None else given.N
+    a = 7 if given.N is None else given.a
+    if N < 4:
+        parser.error("N must be at least 4")
+    if N > BIGGEST:
+        parser.error(f"N is too big: finding the rhythm step by step takes up to N steps, so this stops at {BIGGEST:,}. "
+                     "That wall is the point of the talk")
+    if a is not None and not 1 < a < N:
+        parser.error(f"a must lie between 2 and N - 1, here {N - 1}")
     for tries in range(1, 21):
         aa = a if a is not None else random.randrange(2, N - 1)
         print("=" * 60)

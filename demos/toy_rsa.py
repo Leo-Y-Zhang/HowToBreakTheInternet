@@ -8,8 +8,11 @@ factoring. Then show how fast factoring-by-trial-division blows up.
 
 No dependencies. Python 3.8+.
 """
-import sys, time, random
+import argparse, time, random
 from math import gcd, isqrt
+
+MESSAGE = "HELLO"
+BIGGEST = 10_000_000   # trial division, also the attacker's, takes a second or two up to here
 
 def is_prime(n):
     if n < 2:
@@ -33,10 +36,16 @@ def factor_by_trial(N):
     return None, None, tries
 
 def make_keys(p, q, e=17):
+    """Returns the public key (N, e) and the private key d, or None if these primes give no working lock."""
     N = p * q
     phi = (p - 1) * (q - 1)
-    while gcd(e, phi) != 1:
+    # Locking twice with e must not unlock, or the public key is a private key as well. With 5 and 17 and
+    # e = 17 even locking once changes nothing. e * e = 1 (mod repeat) is exactly that case.
+    repeat = phi // gcd(p - 1, q - 1)
+    while gcd(e, phi) != 1 or e * e % repeat == 1:
         e += 2
+        if e > 17 + phi:
+            return None
     d = pow(e, -1, phi)          # e * d = 1 (mod phi)
     return (N, e), d
 
@@ -54,10 +63,12 @@ def demo(p, q):
     print(f"She publishes the padlock (public key):        N = {N}, e = {e}")
     print(f"She keeps the key (private key):               d = {d}")
     print()
-    msg = "HELLO"
+    msg = MESSAGE
     blocks = encrypt_text(msg, pub)
     print(f"Bob locks the message {msg!r} with the padlock:  {blocks}")
     print(f"Alice unlocks it with d:                       {decrypt_blocks(blocks, N, d)!r}")
+    print(f"  (A toy: both L's became {blocks[2]}, and anybody can count that. Real RSA never locks letters one by one:")
+    print("  it locks one long random key, and the key locks the message.)")
     print()
     print("Now an attacker who only has the padlock (N, e) and the locked message...")
     t0 = time.perf_counter()
@@ -95,12 +106,30 @@ def random_prime(bits):
         if is_prime(c):
             return c
 
+def whole_number(text):
+    # A length limit first: Python takes long over, or refuses, numbers of thousands of digits.
+    if not (text.isascii() and text.isdigit() and len(text) <= 1000):
+        raise argparse.ArgumentTypeError("a whole number is needed, such as 61")
+    return int(text)
+
 if __name__ == "__main__":
-    if "--growth" in sys.argv:
+    parser = argparse.ArgumentParser(description="Toy RSA: lock a message, then break the lock by factoring.")
+    parser.add_argument("primes", nargs="*", type=whole_number, help="two different primes (default 61 53)")
+    parser.add_argument("--growth", action="store_true", help="time trial division as N grows")
+    given = parser.parse_args()
+    if given.growth:
         growth()
     else:
-        nums = [int(a) for a in sys.argv[1:] if a.isdigit()]
-        p, q = (nums + [61, 53])[:2]
-        assert is_prime(p) and is_prime(q) and p != q, "give two different primes"
-        assert p * q > ord("O"), "primes too small: the letter O is the number 79, so N must be bigger"
-        demo(p, q)
+        primes = given.primes or [61, 53]
+        if len(primes) != 2 or primes[0] == primes[1]:
+            parser.error("give two different primes, such as 101 113")
+        if max(primes) > BIGGEST:
+            parser.error(f"primes too big for this toy: up to {BIGGEST:,}")
+        for p in primes:
+            if not is_prime(p):
+                parser.error(f"{p} is not a prime")
+        if primes[0] * primes[1] <= max(map(ord, MESSAGE)):
+            parser.error("primes too small: the letter O is the number 79, so N must be bigger")
+        if make_keys(*primes) is None:
+            parser.error("primes too small: every padlock made from these two opens itself")
+        demo(*primes)
