@@ -17,4 +17,7 @@ python3 quantum_shor_sim.py 15 7
 python3 quantum_shor_sim.py 21 2
 ```
 
+A number that a program cannot use (text, 0, a prime for a lock, 617 digits for a program that walks step by step)
+gets one line that says why. `shor_by_hand.py` takes N up to 10,000,000 and `quantum_shor_sim.py` up to 127.
+
 `challenge_secret.txt` is ignored by git on purpose. Keep it that way.

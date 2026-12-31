@@ -31,3 +31,15 @@ jobs:
           check '21 = (3 x 7|7 x 3)$' quantum_shor_sim.py 21 2
           for i in 1 2 3 4 5 6; do check '617 digits \(2048 bits\)' make_challenge_number.py; done
           test -s challenge_public.txt && test -s challenge_secret.txt
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.8", "3.14"]   # the oldest that the README promises, and a new one
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Hostile numbers, the physics, and the slides against the programs
+        run: python -m unittest discover -s tests -v

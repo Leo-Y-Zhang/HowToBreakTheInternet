@@ -10,7 +10,7 @@ stage trick. Writes:
 
 No dependencies. Python 3.8+.
 """
-import sys, secrets, random
+import argparse, secrets
 
 def is_probable_prime(n, rounds=40):
     if n < 2:
@@ -23,7 +23,7 @@ def is_probable_prime(n, rounds=40):
         d //= 2
         s += 1
     for _ in range(rounds):                  # Miller-Rabin
-        a = random.randrange(2, n - 1)
+        a = 2 + secrets.randbelow(n - 3)
         x = pow(a, d, n)
         if x in (1, n - 1):
             continue
@@ -41,9 +41,21 @@ def gen_prime(bits):
         if is_probable_prime(c):
             return c
 
+def whole_number(text):
+    # A length limit first: Python takes long over, or refuses, numbers of thousands of digits.
+    if not (text.isascii() and text.isdigit() and len(text) <= 1000):
+        raise argparse.ArgumentTypeError("a whole number is needed, such as 1024")
+    return int(text)
+
 if __name__ == "__main__":
-    bits = int(sys.argv[1]) if len(sys.argv) > 1 else 1024
+    parser = argparse.ArgumentParser(description="Make a fresh RSA modulus for the sealed envelope.")
+    parser.add_argument("bits", nargs="?", type=whole_number, default=1024, help="size of each prime (default 1024)")
+    bits = parser.parse_args().bits
+    if not 8 <= bits <= 2048:
+        parser.error("the primes can have 8 to 2048 bits")
     p, q = gen_prime(bits), gen_prime(bits)
+    while q == p:                            # a square falls to a square root
+        q = gen_prime(bits)
     N = p * q
     with open("challenge_public.txt", "w") as f:
         f.write(f"Which two primes multiply to make this {len(str(N))}-digit number?\n\n{N}\n")
